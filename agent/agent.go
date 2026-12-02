@@ -701,7 +701,7 @@ func (a *Agent) startOutputs(
 			var fatalErr *internal.FatalError
 			if errors.As(err, &fatalErr) {
 				// If the model tells us to remove the plugin we do so without error
-				log.Printf("I! [agent] Failed to connect to [%s], error was %q;  shutting down plugin...", output.LogName(), err)
+				log.Printf("W! [agent] Failed to connect to [%s], error was %q; startup_error_behavior is \"ignore\", so this output is disabled until telegraf restarts", output.LogName(), err)
 				output.Close()
 				continue
 			}

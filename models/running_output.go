@@ -164,7 +164,8 @@ func (r *RunningOutput) Connect() error {
 
 	// Handle the retry-able error depending on the configured behavior
 	switch r.Config.StartupErrorBehavior {
-	case "", "error": // fall-trough to return the actual error
+	case "", "error":
+		return err
 	case "retry":
 		r.log.Infof("Connect failed: %v; retrying...", err)
 		return nil
