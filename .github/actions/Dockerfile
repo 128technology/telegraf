@@ -2,6 +2,10 @@ FROM golang:1.18.1
 
 RUN chmod -R 755 "$GOPATH"
 
+# Debian 11 (bullseye) security updates moved to archive.debian.org; the
+# security.debian.org pool now returns 404 for them.
+RUN sed -i 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|' /etc/apt/sources.list
+
 RUN DEBIAN_FRONTEND=noninteractive \
 	apt update && apt install -y --no-install-recommends \
 	autoconf \
